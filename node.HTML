@@ -1,0 +1,812 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   ShopEase - Unique Products E-commerce
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9fafb;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #a78bfa;
+      border-radius: 3px;
+    }
+  </style>
+ </head>
+ <body class="min-h-screen flex flex-col">
+  <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-lg sticky top-0 z-50">
+   <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex items-center justify-between h-20">
+    <div class="flex items-center space-x-4">
+     <img alt="ShopEase logo, stylized SE letters in purple gradient circle" class="h-12 w-12 rounded-full shadow-lg" height="48" src="https://storage.googleapis.com/a1aa/image/68d04eb6-e9cf-426f-a03f-908a9cee5119.jpg" width="48"/>
+     <h1 class="text-white text-3xl font-extrabold tracking-wide select-none drop-shadow-lg">
+      ShopEase
+     </h1>
+    </div>
+    <div class="flex-1 max-w-xl mx-8">
+     <div class="relative w-full">
+      <input aria-label="Search products" class="w-full rounded-full border-0 px-5 py-3 text-gray-900 text-sm shadow-md focus:outline-none focus:ring-4 focus:ring-purple-400" id="searchInput" placeholder="Search products, brands, categories..." type="search"/>
+      <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+      </i>
+     </div>
+    </div>
+    <button aria-label="Open shopping cart" class="relative bg-white bg-opacity-20 hover:bg-opacity-40 transition rounded-full p-3 shadow-lg text-white focus:outline-none focus:ring-4 focus:ring-white" id="cartButton" title="View Cart">
+     <i class="fas fa-shopping-cart text-2xl drop-shadow">
+     </i>
+     <span class="hidden absolute -top-1 -right-1 bg-pink-500 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-semibold shadow-lg animate-pulse" id="cartCountBadge">
+     </span>
+    </button>
+   </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-10 flex flex-col md:flex-row space-y-10 md:space-y-0 md:space-x-10">
+   <aside class="w-full md:w-72 bg-white rounded-3xl shadow-xl p-6 sticky top-28 self-start max-h-[calc(100vh-7rem)] overflow-y-auto scrollbar-thin scrollbar-thumb-purple-400 scrollbar-track-transparent" id="filters">
+    <h3 class="text-2xl font-extrabold text-indigo-700 mb-6 select-none">
+     Filters
+    </h3>
+    <div class="mb-6">
+     <h4 class="font-semibold text-gray-700 mb-3">
+      Category
+     </h4>
+     <div class="max-h-48 overflow-y-auto space-y-2" id="categoryFilters">
+     </div>
+    </div>
+    <div class="mb-6">
+     <h4 class="font-semibold text-gray-700 mb-3">
+      Brand
+     </h4>
+     <div class="max-h-48 overflow-y-auto space-y-2" id="brandFilters">
+     </div>
+    </div>
+    <div class="mb-6">
+     <h4 class="font-semibold text-gray-700 mb-3">
+      Price Range (₹)
+     </h4>
+     <div class="flex space-x-3 items-center">
+      <input aria-label="Minimum price" class="w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-pink-400" id="priceMin" min="0" type="number" value="0"/>
+      <span class="text-lg font-bold text-pink-600">
+       -
+      </span>
+      <input aria-label="Maximum price" class="w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-pink-400" id="priceMax" min="0" type="number" value="2000"/>
+     </div>
+    </div>
+    <div class="mb-6">
+     <h4 class="font-semibold text-gray-700 mb-3">
+      Minimum Rating
+     </h4>
+     <select aria-label="Filter by minimum rating" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-pink-400" id="ratingFilter">
+      <option value="0">
+       All Ratings
+      </option>
+      <option value="1">
+       1 star &amp; up
+      </option>
+      <option value="2">
+       2 stars &amp; up
+      </option>
+      <option value="3">
+       3 stars &amp; up
+      </option>
+      <option value="4">
+       4 stars &amp; up
+      </option>
+      <option value="5">
+       5 stars only
+      </option>
+     </select>
+    </div>
+    <button aria-label="Clear all filters" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-full py-3 shadow-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pink-400" id="clearFiltersBtn">
+     Clear Filters
+    </button>
+   </aside>
+   <section class="flex-1 flex flex-col">
+    <p class="text-center text-gray-500 text-xl mt-32 select-none hidden" id="noProductsMsg">
+     No products found matching your criteria.
+    </p>
+    <div aria-atomic="true" aria-live="polite" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="productsGrid">
+    </div>
+    <nav aria-label="Pagination Navigation" class="flex justify-center items-center space-x-2 mt-10 select-none" id="pagination">
+    </nav>
+   </section>
+  </main>
+  <div aria-labelledby="cart-modal-title" aria-modal="true" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4 hidden" id="cartModal" role="dialog">
+   <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 relative">
+    <h2 class="text-3xl font-extrabold text-pink-600 mb-6 select-none" id="cart-modal-title">
+     Your Cart (0 items)
+    </h2>
+    <p class="text-gray-600 text-lg text-center py-20 select-none" id="emptyCartMsg">
+     Your cart is empty.
+    </p>
+    <ul class="divide-y divide-gray-200 hidden" id="cartItemsList">
+    </ul>
+    <div class="mt-10 flex justify-between items-center border-t border-gray-300 pt-6 select-none hidden" id="cartTotalSection">
+     <span class="text-3xl font-extrabold text-pink-600" id="cartTotalPrice">
+      Total: ₹0.00
+     </span>
+     <button aria-label="Proceed to checkout" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white font-extrabold rounded-full px-10 py-4 shadow-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pink-400 focus:ring-offset-2" id="checkoutBtn">
+      Checkout
+     </button>
+    </div>
+    <button aria-label="Close cart modal" class="absolute top-6 right-6 text-gray-600 hover:text-pink-600 focus:outline-none" id="closeCartBtn" title="Close">
+     <i class="fas fa-times text-3xl">
+     </i>
+    </button>
+   </div>
+  </div>
+  <button aria-label="Open shopping cart" class="fixed bottom-8 right-8 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white rounded-full p-5 shadow-2xl focus:outline-none focus:ring-4 focus:ring-pink-400" id="floatingCartBtn" title="Open Cart">
+   <i class="fas fa-shopping-cart text-3xl drop-shadow-lg">
+   </i>
+   <span class="hidden absolute bottom-7 right-7 bg-pink-500 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-extrabold shadow-lg animate-pulse select-none" id="floatingCartCount">
+   </span>
+  </button>
+  <script>
+   (() => {
+      // Data arrays - Updated with new product names and prices
+      const adjectives = [
+        "Premium", "Deluxe", "Ultra", "Pro", "Elite", "Smart", "Advanced", "Luxury", "Classic", "Modern",
+        "Eco", "Wireless", "Waterproof", "Ergonomic", "Multi-purpose", "Stylish", "Sleek", "Durable", "Portable", "Elegant"
+      ];
+      const productTypes = [
+        "Smart Watch", "Wireless Earbuds", "Bluetooth Speaker", "Gaming Mouse", "Mechanical Keyboard", 
+        "Power Bank", "USB-C Hub", "Webcam", "Desk Lamp", "Monitor Stand",
+        "Laptop Sleeve", "Phone Case", "Tablet Stand", "VR Headset", "Fitness Tracker",
+        "External SSD", "Noise Cancelling Headphones", "Wireless Charger", "Smart Home Hub", "Action Camera"
+      ];
+      const brands = [
+        "TechPro", "EliteGear", "AuraTech", "NexGen", "Quantum", "OmniTech", "HyperX", "LogiTech", "Sony", "Samsung",
+        "Apple", "Google", "Bose", "JBL", "Anker", "Razer", "SteelSeries", "Corsair", "Dell", "Lenovo"
+      ];
+      const categories = [
+        "Electronics", "Computers", "Audio", "Gaming", "Accessories", "Smart Home", "Wearables", "Mobile", "Photography", "Networking"
+      ];
+      const bgColors = ["ede9fe", "fce7f3", "dbeafe", "fef3c7", "d1fae5", "fee2e2", "e0e7ff", "f0fdfa", "fef2f2", "f3f4f6"];
+      const fgColors = ["7c3aed", "db2777", "2563eb", "ca8a04", "059669", "b91c1c", "4338ca", "065f46", "991b1b", "374151"];
+
+      // Generate 100 unique products
+      const generateProducts = () => {
+        const products = [];
+        const usedTitles = new Set();
+
+        for (let i = 1; i <= 100; i++) {
+          const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+          const productType = productTypes[Math.floor(Math.random() * productTypes.length)];
+          const brand = brands[Math.floor(Math.random() * brands.length)];
+          const category = categories[Math.floor(Math.random() * categories.length)];
+
+          let titleBase = `${adjective} ${brand} ${productType}`;
+          let title = titleBase;
+          let suffix = 1;
+          while (usedTitles.has(title)) {
+            suffix++;
+            title = `${titleBase} ${suffix}`;
+          }
+          usedTitles.add(title);
+
+          // Updated price range to be more realistic for tech products
+          const price = (Math.random() * 2950 + 50).toFixed(2);
+          const rating = (Math.random() * 4 + 1).toFixed(1);
+          const reviews = Math.floor(Math.random() * 2000);
+          const discount = Math.floor(Math.random() * 31); // Max 30% discount
+
+          const description = `Experience the ${adjective.toLowerCase()} design of the ${brand} ${productType.toLowerCase()}, perfect for ${category.toLowerCase()} enthusiasts. Crafted for quality and performance.`;
+
+          // Updated image generation to use product-specific images from Picsum
+          const imageUrl = `https://picsum.photos/seed/${title.replace(/\s+/g, '')}/300/300`;
+
+          products.push({
+            id: i,
+            title,
+            category,
+            brand,
+            price: Number(price),
+            rating: Number(rating),
+            reviews,
+            discount,
+            description,
+            imageUrl,
+          });
+        }
+        return products;
+      };
+
+      // State variables
+      let allProducts = generateProducts();
+      let filteredProducts = [];
+      let currentPage = 1;
+      const PRODUCTS_PER_PAGE = 20;
+      let selectedCategories = [];
+      let selectedBrands = [];
+      let priceRange = [0, 3000]; // Updated max price range
+      let ratingFilter = 0;
+      let cartItems = [];
+
+      // DOM elements
+      const categoryFiltersContainer = document.getElementById('categoryFilters');
+      const brandFiltersContainer = document.getElementById('brandFilters');
+      const priceMinInput = document.getElementById('priceMin');
+      const priceMaxInput = document.getElementById('priceMax');
+      const ratingFilterSelect = document.getElementById('ratingFilter');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const productsGrid = document.getElementById('productsGrid');
+      const noProductsMsg = document.getElementById('noProductsMsg');
+      const paginationContainer = document.getElementById('pagination');
+      const cartModal = document.getElementById('cartModal');
+      const cartItemsList = document.getElementById('cartItemsList');
+      const emptyCartMsg = document.getElementById('emptyCartMsg');
+      const cartTotalSection = document.getElementById('cartTotalSection');
+      const cartTotalPrice = document.getElementById('cartTotalPrice');
+      const cartModalTitle = document.getElementById('cart-modal-title');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const cartButton = document.getElementById('cartButton');
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const floatingCartBtn = document.getElementById('floatingCartBtn');
+      const floatingCartCount = document.getElementById('floatingCartCount');
+      const searchInput = document.getElementById('searchInput');
+
+      // Utility functions
+      function createCheckbox(id, labelText, checked, onChange) {
+        const label = document.createElement('label');
+        label.className = "flex items-center space-x-3 text-gray-700 text-sm cursor-pointer select-none";
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = id;
+        input.checked = checked;
+        input.className = "form-checkbox h-5 w-5 text-pink-600 rounded focus:ring-pink-400";
+        input.addEventListener('change', onChange);
+
+        const span = document.createElement('span');
+        span.textContent = labelText;
+        span.className = "hover:text-pink-600 transition";
+
+        label.appendChild(input);
+        label.appendChild(span);
+        return label;
+      }
+
+      function renderFilters() {
+        // Categories
+        categoryFiltersContainer.innerHTML = '';
+        const uniqueCategories = Array.from(new Set(allProducts.map(p => p.category))).sort();
+        uniqueCategories.forEach(cat => {
+          const checkbox = createCheckbox(
+            `cat-${cat}`,
+            cat,
+            selectedCategories.includes(cat),
+            () => {
+              if (selectedCategories.includes(cat)) {
+                selectedCategories = selectedCategories.filter(c => c !== cat);
+              } else {
+                selectedCategories.push(cat);
+              }
+              currentPage = 1;
+              applyFilters();
+            }
+          );
+          categoryFiltersContainer.appendChild(checkbox);
+        });
+
+        // Brands
+        brandFiltersContainer.innerHTML = '';
+        const uniqueBrands = Array.from(new Set(allProducts.map(p => p.brand))).sort();
+        uniqueBrands.forEach(brand => {
+          const checkbox = createCheckbox(
+            `brand-${brand}`,
+            brand,
+            selectedBrands.includes(brand),
+            () => {
+              if (selectedBrands.includes(brand)) {
+                selectedBrands = selectedBrands.filter(b => b !== brand);
+              } else {
+                selectedBrands.push(brand);
+              }
+              currentPage = 1;
+              applyFilters();
+            }
+          );
+          brandFiltersContainer.appendChild(checkbox);
+        });
+      }
+
+      function renderProducts() {
+        productsGrid.innerHTML = '';
+        if (filteredProducts.length === 0) {
+          noProductsMsg.classList.remove('hidden');
+          paginationContainer.innerHTML = '';
+          return;
+        } else {
+          noProductsMsg.classList.add('hidden');
+        }
+
+        const start = (currentPage - 1) * PRODUCTS_PER_PAGE;
+        const end = currentPage * PRODUCTS_PER_PAGE;
+        const pageProducts = filteredProducts.slice(start, end);
+
+        pageProducts.forEach(product => {
+          const card = document.createElement('div');
+          card.className = "bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group";
+
+          const imageWrapper = document.createElement('div');
+          imageWrapper.className = "relative p-6 bg-gradient-to-tr from-purple-50 to-pink-50 flex justify-center items-center";
+
+          const img = document.createElement('img');
+          img.src = product.imageUrl;
+          img.alt = `Product image of ${product.title}, a ${product.category} item`;
+          img.className = "w-40 h-40 object-contain rounded-xl transition-transform duration-300 group-hover:scale-105";
+          img.loading = "lazy";
+
+          imageWrapper.appendChild(img);
+
+          if (product.discount > 0) {
+            const discountBadge = document.createElement('div');
+            discountBadge.className = "absolute top-3 left-3 bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg select-none";
+            discountBadge.textContent = `${product.discount}% OFF`;
+            imageWrapper.appendChild(discountBadge);
+          }
+
+          card.appendChild(imageWrapper);
+
+          const content = document.createElement('div');
+          content.className = "flex flex-col flex-grow p-5";
+
+          const title = document.createElement('h2');
+          title.className = "text-indigo-700 font-semibold text-lg truncate";
+          title.title = product.title;
+          title.textContent = product.title;
+          content.appendChild(title);
+
+          const brand = document.createElement('p');
+          brand.className = "text-sm text-gray-500 mt-1 truncate";
+          brand.title = product.brand;
+          brand.textContent = product.brand;
+          content.appendChild(brand);
+
+          const category = document.createElement('p');
+          category.className = "text-xs text-gray-400 mt-0.5";
+          category.textContent = product.category;
+          content.appendChild(category);
+
+          const ratingDiv = document.createElement('div');
+          ratingDiv.className = "flex items-center mt-3 space-x-2";
+
+          const starsDiv = document.createElement('div');
+          starsDiv.className = "flex items-center text-yellow-400";
+
+          for (let i = 0; i < 5; i++) {
+            const star = document.createElement('i');
+            if (i < Math.floor(product.rating)) {
+              star.className = "fas fa-star";
+            } else if (i < product.rating) {
+              star.className = "fas fa-star-half-alt";
+            } else {
+              star.className = "far fa-star";
+            }
+            star.setAttribute('aria-hidden', 'true');
+            starsDiv.appendChild(star);
+          }
+          ratingDiv.appendChild(starsDiv);
+
+          const reviewsSpan = document.createElement('span');
+          reviewsSpan.className = "text-xs text-gray-600 ml-1";
+          reviewsSpan.textContent = `(${product.reviews})`;
+          ratingDiv.appendChild(reviewsSpan);
+
+          content.appendChild(ratingDiv);
+
+          const priceDiv = document.createElement('div');
+          priceDiv.className = "mt-3 flex items-center space-x-3";
+
+          if (product.discount > 0) {
+            const discountedPrice = document.createElement('span');
+            discountedPrice.className = "text-xl font-extrabold text-pink-600";
+            discountedPrice.textContent = `₹${(product.price * (1 - product.discount / 100)).toFixed(2)}`;
+            priceDiv.appendChild(discountedPrice);
+
+            const originalPrice = document.createElement('span');
+            originalPrice.className = "text-sm line-through text-gray-400";
+            originalPrice.textContent = `₹${product.price.toFixed(2)}`;
+            priceDiv.appendChild(originalPrice);
+          } else {
+            const price = document.createElement('span');
+            price.className = "text-xl font-extrabold text-indigo-700";
+            price.textContent = `₹${product.price.toFixed(2)}`;
+            priceDiv.appendChild(price);
+          }
+
+          content.appendChild(priceDiv);
+
+          const addToCartBtn = document.createElement('button');
+          addToCartBtn.className = "mt-auto bg-gradient-to-r from-purple-600 to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white font-semibold rounded-full py-3 shadow-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pink-400 focus:ring-offset-1";
+          addToCartBtn.setAttribute('aria-label', `Add ${product.title} to cart`);
+          addToCartBtn.textContent = "Add to Cart";
+          addToCartBtn.addEventListener('click', () => {
+            addToCart(product);
+          });
+
+          content.appendChild(addToCartBtn);
+
+          card.appendChild(content);
+
+          productsGrid.appendChild(card);
+        });
+
+        renderPagination();
+      }
+
+      function renderPagination() {
+        paginationContainer.innerHTML = '';
+        const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
+        if (totalPages <= 1) return;
+
+        let startPage = Math.max(1, currentPage - 3);
+        let endPage = Math.min(totalPages, currentPage + 3);
+
+        if (currentPage <= 4) {
+          endPage = Math.min(7, totalPages);
+        } else if (currentPage > totalPages - 4) {
+          startPage = Math.max(1, totalPages - 6);
+        }
+
+        function createPageButton(page, label = null, disabled = false, ariaLabel = null) {
+          const btn = document.createElement('button');
+          btn.className = `px-4 py-2 rounded-full font-semibold transition ${
+            disabled
+              ? "bg-gray-300 cursor-not-allowed text-gray-600"
+              : page === currentPage
+              ? "bg-pink-700 text-white shadow-lg"
+              : "bg-pink-600 text-white hover:bg-pink-700"
+          }`;
+          btn.textContent = label || page;
+          if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+          if (disabled) btn.disabled = true;
+          if (!disabled && page !== currentPage) {
+            btn.addEventListener('click', () => {
+              currentPage = page;
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              renderProducts();
+            });
+          }
+          if (page === currentPage) {
+            btn.setAttribute('aria-current', 'page');
+          }
+          return btn;
+        }
+
+        // First page button
+        paginationContainer.appendChild(createPageButton(1, '«', currentPage === 1, 'Go to first page'));
+        // Previous page button
+        paginationContainer.appendChild(createPageButton(currentPage - 1, '‹', currentPage === 1, 'Go to previous page'));
+
+        if (startPage > 1) {
+          paginationContainer.appendChild(createPageButton(1, '1', false, 'Go to page 1'));
+          if (startPage > 2) {
+            const dots = document.createElement('span');
+            dots.className = "px-2 text-gray-500";
+            dots.textContent = "...";
+            paginationContainer.appendChild(dots);
+          }
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+          paginationContainer.appendChild(createPageButton(i));
+        }
+
+        if (endPage < Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE)) {
+          if (endPage < Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE) - 1) {
+            const dots = document.createElement('span');
+            dots.className = "px-2 text-gray-500";
+            dots.textContent = "...";
+            paginationContainer.appendChild(dots);
+          }
+          paginationContainer.appendChild(createPageButton(Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE)));
+        }
+
+        // Next page button
+        paginationContainer.appendChild(createPageButton(currentPage + 1, '›', currentPage === Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE), 'Go to next page'));
+        // Last page button
+        paginationContainer.appendChild(createPageButton(Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE), '»', currentPage === Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE), 'Go to last page'));
+      }
+
+      function applyFilters() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+
+        filteredProducts = allProducts.filter(product => {
+          if (searchTerm) {
+            if (
+              !product.title.toLowerCase().includes(searchTerm) &&
+              !product.brand.toLowerCase().includes(searchTerm) &&
+              !product.category.toLowerCase().includes(searchTerm)
+            ) {
+              return false;
+            }
+          }
+          if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+            return false;
+          }
+          if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) {
+            return false;
+          }
+          const effectivePrice = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
+          if (effectivePrice < priceRange[0] || effectivePrice > priceRange[1]) {
+            return false;
+          }
+          if (product.rating < ratingFilter) {
+            return false;
+          }
+          return true;
+        });
+
+        if (currentPage > Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE)) {
+          currentPage = 1;
+        }
+
+        renderProducts();
+      }
+
+      function addToCart(product) {
+        const existing = cartItems.find(item => item.id === product.id);
+        if (existing) {
+          existing.quantity = Math.min(existing.quantity + 1, 99);
+        } else {
+          cartItems.push({...product, quantity: 1});
+        }
+        updateCartUI();
+      }
+
+      function removeFromCart(id) {
+        cartItems = cartItems.filter(item => item.id !== id);
+        updateCartUI();
+      }
+
+      function changeQuantity(id, quantity) {
+        const item = cartItems.find(i => i.id === id);
+        if (item) {
+          item.quantity = quantity;
+          updateCartUI();
+        }
+      }
+
+      function updateCartUI() {
+        const totalCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+        if (totalCount > 0) {
+          cartCountBadge.textContent = totalCount;
+          cartCountBadge.classList.remove('hidden');
+          floatingCartCount.textContent = totalCount;
+          floatingCartCount.classList.remove('hidden');
+        } else {
+          cartCountBadge.classList.add('hidden');
+          floatingCartCount.classList.add('hidden');
+        }
+      }
+
+      function renderCart() {
+        cartModalTitle.textContent = `Your Cart (${cartItems.length} ${cartItems.length === 1 ? "item" : "items"})`;
+
+        if (cartItems.length === 0) {
+          emptyCartMsg.classList.remove('hidden');
+          cartItemsList.classList.add('hidden');
+          cartTotalSection.classList.add('hidden');
+          return;
+        } else {
+          emptyCartMsg.classList.add('hidden');
+          cartItemsList.classList.remove('hidden');
+          cartTotalSection.classList.remove('hidden');
+        }
+
+        cartItemsList.innerHTML = '';
+        let totalPrice = 0;
+
+        cartItems.forEach(item => {
+          const li = document.createElement('li');
+          li.className = "flex space-x-6 py-6";
+
+          const img = document.createElement('img');
+          img.src = item.imageUrl;
+          img.alt = `Product image of ${item.title} in cart`;
+          img.className = "w-28 h-28 object-contain rounded-2xl bg-purple-50 shadow-md";
+          img.loading = "lazy";
+          li.appendChild(img);
+
+          const infoDiv = document.createElement('div');
+          infoDiv.className = "flex flex-col flex-grow";
+
+          const title = document.createElement('h3');
+          title.className = "font-extrabold text-pink-600 text-lg truncate";
+          title.title = item.title;
+          title.textContent = item.title;
+          infoDiv.appendChild(title);
+
+          const brand = document.createElement('p');
+          brand.className = "text-sm text-gray-500 mt-1";
+          brand.textContent = item.brand;
+          infoDiv.appendChild(brand);
+
+          const category = document.createElement('p');
+          category.className = "text-xs text-gray-400 mt-0.5";
+          category.textContent = item.category;
+          infoDiv.appendChild(category);
+
+          const priceDiv = document.createElement('div');
+          priceDiv.className = "flex items-center space-x-3 mt-3";
+
+          if (item.discount > 0) {
+            const discountedPrice = document.createElement('span');
+            discountedPrice.className = "text-xl font-extrabold text-pink-600";
+            discountedPrice.textContent = `₹${(item.price * (1 - item.discount / 100)).toFixed(2)}`;
+            priceDiv.appendChild(discountedPrice);
+
+            const originalPrice = document.createElement('span');
+            originalPrice.className = "text-sm line-through text-gray-400";
+            originalPrice.textContent = `₹${item.price.toFixed(2)}`;
+            priceDiv.appendChild(originalPrice);
+
+            const discountSpan = document.createElement('span');
+            discountSpan.className = "text-xs text-green-600 font-semibold";
+            discountSpan.textContent = `${item.discount}% OFF`;
+            priceDiv.appendChild(discountSpan);
+          } else {
+            const price = document.createElement('span');
+            price.className = "text-xl font-extrabold text-indigo-700";
+            price.textContent = `₹${item.price.toFixed(2)}`;
+            priceDiv.appendChild(price);
+          }
+
+          infoDiv.appendChild(priceDiv);
+
+          const qtyDiv = document.createElement('div');
+          qtyDiv.className = "mt-4 flex items-center space-x-4";
+
+          const qtyLabel = document.createElement('label');
+          qtyLabel.htmlFor = `quantity-${item.id}`;
+          qtyLabel.className = "text-sm text-gray-600 select-none";
+          qtyLabel.textContent = "Qty:";
+          qtyDiv.appendChild(qtyLabel);
+
+          const qtyInput = document.createElement('input');
+          qtyInput.type = "number";
+          qtyInput.min = "1";
+          qtyInput.max = "99";
+          qtyInput.value = item.quantity;
+          qtyInput.id = `quantity-${item.id}`;
+          qtyInput.className = "w-20 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-pink-400";
+          qtyInput.setAttribute('aria-label', `Change quantity for ${item.title}`);
+          qtyInput.addEventListener('change', (e) => {
+            let val = parseInt(e.target.value);
+            if (isNaN(val) || val < 1) val = 1;
+            if (val > 99) val = 99;
+            e.target.value = val;
+            changeQuantity(item.id, val);
+          });
+          qtyDiv.appendChild(qtyInput);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.className = "ml-auto text-pink-600 hover:text-pink-800 font-bold text-sm focus:outline-none";
+          removeBtn.setAttribute('aria-label', `Remove ${item.title} from cart`);
+          removeBtn.title = "Remove item";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener('click', () => {
+            removeFromCart(item.id);
+          });
+          qtyDiv.appendChild(removeBtn);
+
+          infoDiv.appendChild(qtyDiv);
+
+          li.appendChild(infoDiv);
+
+          cartItemsList.appendChild(li);
+
+          totalPrice += item.quantity * (item.discount > 0 ? item.price * (1 - item.discount / 100) : item.price);
+        });
+
+        cartTotalPrice.textContent = `Total: ₹${totalPrice.toFixed(2)}`;
+      }
+
+      function updateCartUI() {
+        const totalCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+        if (totalCount > 0) {
+          cartCountBadge.textContent = totalCount;
+          cartCountBadge.classList.remove('hidden');
+          floatingCartCount.textContent = totalCount;
+          floatingCartCount.classList.remove('hidden');
+        } else {
+          cartCountBadge.classList.add('hidden');
+          floatingCartCount.classList.add('hidden');
+        }
+        renderCart();
+      }
+
+      // Event listeners
+      priceMinInput.addEventListener('change', () => {
+        let minVal = Number(priceMinInput.value);
+        let maxVal = Number(priceMaxInput.value);
+        if (minVal < 0) minVal = 0;
+        if (minVal > maxVal) minVal = maxVal;
+        priceMinInput.value = minVal;
+        priceRange[0] = minVal;
+        currentPage = 1;
+        applyFilters();
+      });
+
+      priceMaxInput.addEventListener('change', () => {
+        let minVal = Number(priceMinInput.value);
+        let maxVal = Number(priceMaxInput.value);
+        if (maxVal < minVal) maxVal = minVal;
+        priceMaxInput.value = maxVal;
+        priceRange[1] = maxVal;
+        currentPage = 1;
+        applyFilters();
+      });
+
+      ratingFilterSelect.addEventListener('change', () => {
+        ratingFilter = Number(ratingFilterSelect.value);
+        currentPage = 1;
+        applyFilters();
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        selectedCategories = [];
+        selectedBrands = [];
+        priceRange = [0, 3000]; // Updated max price range
+        ratingFilter = 0;
+        searchInput.value = '';
+        priceMinInput.value = 0;
+        priceMaxInput.value = 3000; // Updated to match new range
+        ratingFilterSelect.value = 0;
+        currentPage = 1;
+        renderFilters();
+        applyFilters();
+      });
+
+      searchInput.addEventListener('input', () => {
+        currentPage = 1;
+        applyFilters();
+      });
+
+      cartButton.addEventListener('click', () => {
+        cartModal.classList.remove('hidden');
+        renderCart();
+      });
+
+      floatingCartBtn.addEventListener('click', () => {
+        cartModal.classList.remove('hidden');
+        renderCart();
+      });
+
+      closeCartBtn.addEventListener('click', () => {
+        cartModal.classList.add('hidden');
+      });
+
+      checkoutBtn.addEventListener('click', () => {
+        alert("Checkout functionality is not implemented.");
+      });
+
+      // Initialize
+      function init() {
+        // Set max price based on products
+        const maxPrice = Math.max(...allProducts.map(p => p.price));
+        if (maxPrice > priceRange[1]) {
+          priceRange[1] = Math.ceil(maxPrice);
+          priceMaxInput.value = priceRange[1];
+        }
+        renderFilters();
+        applyFilters();
+        updateCartUI();
+      }
+
+      init();
+    })();
+  </script>
+ </body>
+</html>
